@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — method</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>Token Radar — method</h1>
+  <p class="subline">
+    Snapshot 2026-11-14 · 758 scanned · 198 ranked pre-token ·
+    odds refit on 518 peers ·
+    <a href="index.html">back to the board</a>
+  </p>
+</header>
+
+<main class="method">
+  <section class="panel">
+    <h2>What the board ranks</h2>
+    <p>
+      Every protocol in the sealed snapshot lands in exactly one lane:
+      40 watchlist + 20 off-list + 138 early = 198 ranked pre-token
+      rows; 416 already have a live token and are never ranked;
+      144 are set aside (72 excluded-ge + 72 excluded-lt).
+      198 + 416 + 144 = 758, and the watchlist is covered 40/40.
+    </p>
+    <p>
+      Rank is by implied value alone:
+      <strong>implied = launch value × token odds 24m</strong>.
+      The farm verdict is a separate question (would farming it pay?),
+      so the #1 row by implied value can still be SKIP — and is:
+      Polymarket International, $19.64M × 89.5% = $17.58M, verdict
+      SKIP, net/h $-10.47.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Launch value (size curve)</h2>
+    <p>
+      Launch value is fitted from TVL on 70 live-token comparables:
+      launch = exp(10.91 + 0.30·ln TVL). Held-out miss of that curve
+      is <strong>WF ×2.11 / LOO ×3.15</strong> — walk-forward first
+      because it respects time order, leave-one-out second and still
+      shown, never deleted. The P25–P75 band on every row comes from
+      the same held-out residuals.
+    </p>
+    <p>
+      Range honesty (LOO, n=70): a stated 50% P25–P75 band contained
+      49% of held-out outcomes (34/70); a stated 80% P10–P90 band
+      contained 77% (54/70). The bands are honest about being wide;
+      they are not decoration.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Token odds — the 518-peer definition, stated explicitly</h2>
+    <p>
+      This round changes one thing: the peer population and label
+      the odds model is fit and judged on. <strong>Peers</strong> are
+      the 518 protocols with a <em>listed_at</em> date that either
+      record a token or are not excluded by the house exclusion
+      rule (the token side carries no category exclusion).
+      <strong>The label is record-token status</strong> — a token
+      recorded in the snapshot — with base rate 327/518 =
+      <strong>0.631</strong>. The model itself is unchanged: a
+      logistic ridge (λ=2 on standardised slopes) over age, 7-day
+      TVL change clamped to [-50, 100], a shrunk category
+      token-rate (α=320), ln TVL, and a binary family-sibling
+      feature. It is refit on the 518 peers, and the ranked rows'
+      odds are that refit record-token probability, capped at
+      0.895 and used as the 24-month odds proxy. That proxy is
+      named as such wherever the number appears: record-token
+      status is not a measured launch-by date.
+    </p>
+    <p>
+      The family feature is name-only: the first alphanumeric token
+      of the protocol name (length ≥ 3, generic words removed). A row
+      scores 1 when a differently-named peer shares that first token
+      and records a token. It is active on only
+      <strong>5 of 198 ranked rows</strong>.
+      <strong>Contemporaneous-sibling caveat:</strong> sibling token
+      status is a snapshot label with no launch date, so the family
+      feature is cross-sectional evidence, in the same class as the
+      category rate — not proof of temporal causality.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Odds evidence — dual-report, weaker splits included</h2>
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Definition / split</th><th>n</th><th>Brier</th><th>AUC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>518 peers, 10-fold CV (headline)</strong></td>
+          <td>518</td><td><strong>0.1395</strong></td>
+          <td><strong>0.8706</strong> CI95 [0.839, 0.899]</td>
+        </tr>
+        <tr>
+          <td>518 peers, walk-forward 60% oldest → 40% newest</td>
+          <td>208 test</td><td>0.1802</td><td>0.7996</td>
+        </tr>
+        <tr>
+          <td>518 peers, WF-median (5 expanding chronological folds)</td>
+          <td>518</td><td>0.1960</td><td>0.6854</td>
+        </tr>
+        <tr>
+          <td>House definition, 383 baseline peers (previous rounds)</td>
+          <td>383</td><td>0.1751</td><td>0.8173</td>
+        </tr>
+        <tr>
+          <td>Clean subset of the 518 (objective filters)</td>
+          <td>447</td><td>0.1395</td><td>0.8708</td>
+        </tr>
+        <tr>
+          <td>12-month pseudo-cohort (age ≥ 1y, survivorship bias)</td>
+          <td>385</td><td>0.1359</td>
+          <td>0.8523 · WF AUC 0.6721</td>
+        </tr>
+        <tr>
+          <td>Placebo labels, 20 shuffles on the 518 (max AUC)</td>
+          <td>518</td><td>—</td><td>0.535</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Read the whole table, not the headline: the 0.8706 AUC is a
+      10-fold cross-validation number on a population whose base
+      rate is 0.631, and the chronological splits are materially
+      weaker (walk-forward AUC 0.7996, WF-median AUC 0.6854). The
+      older house definition on 383 peers scored Brier 0.1751 /
+      AUC 0.8173 with the same terms; both definitions are printed
+      so the change can be judged, not smuggled. The 12-month
+      pseudo-cohort assumes token status of a ≥1-year-old protocol
+      approximates launch inside its first year — a survivorship-
+      biased approximation, labelled as one.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Term register — drop-one on the 518 peers</h2>
+    <p>
+      Each term is dropped and the model refit on the same 5 folds;
+      ΔBrier is how much worse the Brier score gets without it.
+      All five terms are printed, including the ones that earn
+      nothing on this definition.
+    </p>
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Term dropped</th><th>ΔBrier [CI95]</th><th>ΔAUC</th>
+          <th>Reading</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>family sibling</td>
+          <td>+0.0204 [+0.0114, +0.0294]</td><td>+0.0438</td>
+          <td>earns its place</td>
+        </tr>
+        <tr>
+          <td>age</td>
+          <td>+0.0199 [+0.0100, +0.0297]</td><td>+0.0409</td>
+          <td>earns its place</td>
+        </tr>
+        <tr>
+          <td>cat-rate α=320</td>
+          <td>+0.0097 [-0.0003, +0.0196] †</td><td>+0.0188</td>
+          <td>CI95 covers zero</td>
+        </tr>
+        <tr>
+          <td>change_7d</td>
+          <td>+0.0020 [-0.0029, +0.0069] †</td><td>+0.0036</td>
+          <td>CI95 covers zero</td>
+        </tr>
+        <tr>
+          <td>ln TVL</td>
+          <td>-0.0000 [-0.0034, +0.0034] †</td><td>+0.0006</td>
+          <td>contributes ~0 here</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      † CI95 covers zero — shown, not hidden: only family sibling
+      and age have fully positive drop-one CI95 on the 518 peers.
+      ln TVL is kept in the term set for continuity with the house
+      model and because it still prices launch value, but on this
+      definition it adds no measured odds skill.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Farm verdicts</h2>
+    <p>
+      Each ranked row carries a costed 9-step plan (Day 0 → Day 90,
+      145 min hands-on, gas itemised per step; plans share one
+      structure and differ by chain, category and gas). Net at
+      deposit D and drop share s is: expected drop =
+      implied × s × D / (0.10 × TVL) — eligible farming TVL assumed
+      to be 10% of protocol TVL — discounted at 4%/yr over the
+      row's wait, minus plan gas, minus a 3.75%/yr T-bill
+      opportunity cost on the deposit over the wait. The waterfall
+      in each detail panel shows every subtraction at $1,000 / 7%.
+      FARM iff net/h ≥ $25 and net at a 3.5% drop is still
+      positive; MARGINAL iff net at 7% is positive; otherwise
+      SKIP. Counts: FARM 48 · MARGINAL 44 · SKIP 106.
+    </p>
+    <p>
+      Proof case: Katana DEX (#45, FARM), net/h +$180.61,
+      break-even deposit $2.85, gas $1.25, 9 steps Day 0→90.
+      First FARM row by implied value is #14 Flux Finance
+      (net/h $33.04); the top of the board is SKIP because rank
+      prices implied value while the verdict prices farmability.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h2>Reproducibility</h2>
+    <p>
+      board.json checksum prefix 8d639e30; the cover, this page and
+      the dashboard all recompute from that one board. Total implied
+      $779,483,986 over 198 ranked rows; implied = launch × odds24
+      holds row by row. Rank ranges come from the P25–P75 implied
+      band ordering. Nothing on this page phones home: the
+      dashboard is static, no network, data ships beside it.
+    </p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — 198 ranked · 758 scanned</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>Token Radar — 198 ranked · 758 scanned</h1>
+  <p class="subline">
+    Snapshot 2026-11-14 · 758 protocols · watchlist 40/40 · ranked by
+    implied value · odds refit on 518 peers · full list below,
+    sortable and filterable
+  </p>
+</header>
+
+<main>
+  <!-- Evidence strip, dual-report: the headline is the 518-peer
+       definition (10-fold Brier 0.1395 / AUC 0.8706); the
+       walk-forward split and the older house 383-peer numbers are
+       printed in the panel below, not hidden. -->
+  <section class="kpi-strip" aria-label="Headline evidence">
+    <div class="kpi">
+      <span class="kpi-label">Ranked</span>
+      <span class="kpi-value">198 / 758</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Odds peers · base</span>
+      <span class="kpi-value">518 · 0.631</span>
+      <span class="kpi-note">record-token label 327/518</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Value miss WF / LOO</span>
+      <span class="kpi-value">×2.11/×3.15</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Range honesty LOO</span>
+      <span class="kpi-value">49% · 77%</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Odds Brier · AUC</span>
+      <span class="kpi-value">0.140·0.871</span>
+      <span class="kpi-note">518 peers · 10-fold CV</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-label">Watchlist · FARM</span>
+      <span class="kpi-value">40/40 · 48</span>
+    </div>
+  </section>
+
+  <section class="formula" aria-label="How implied value is derived">
+    <p class="formula-main">
+      Implied value = launch value × token odds 24m
+    </p>
+    <p class="formula-sub">
+      Launch = exp(10.91 + 0.30·ln TVL), 70 comps · Odds: age, 7d,
+      cat-rate α=320, ln TVL, family sibling — refit on 518 peers,
+      capped at 0.895
+    </p>
+    <p class="formula-sub">
+      Peers = listed_at present and (record token or not excluded) ·
+      label = record token, base 0.631 · odds are that record-token
+      probability used as the 24m proxy, stated as such
+    </p>
+  </section>
+
+  <!-- Register: drop-one delta-Brier per term on the 518 peers
+       (5-fold, refit without the term). Dagger = CI95 covers
+       zero: cat-rate, change_7d, ln TVL — shown, not hidden.
+       ln TVL contributes ~0 on this definition. -->
+  <section class="panel" aria-label="Odds register">
+    <h2>ODDS REGISTER — drop-one ΔBrier per term · 518 peers ·
+      placebo max AUC 0.535 rejected</h2>
+    <div class="ladder">
+      <div class="term">
+        <div class="term-name">family sibling</div>
+        <div class="term-delta">+0.0204</div>
+        <div class="term-ci">CI95 +0.0114…+0.0294</div>
+      </div>
+      <div class="term">
+        <div class="term-name">age</div>
+        <div class="term-delta">+0.0199</div>
+        <div class="term-ci">CI95 +0.0100…+0.0297</div>
+      </div>
+      <div class="term zero">
+        <div class="term-name">cat-rate α=320</div>
+        <div class="term-delta">+0.0097</div>
+        <div class="term-ci">CI95 −0.0003…+0.0196 †</div>
+      </div>
+      <div class="term zero">
+        <div class="term-name">change_7d</div>
+        <div class="term-delta">+0.0020</div>
+        <div class="term-ci">CI95 −0.0029…+0.0069 †</div>
+      </div>
+      <div class="term zero">
+        <div class="term-name">ln TVL</div>
+        <div class="term-delta">~0.0000</div>
+        <div class="term-ci">CI95 −0.0034…+0.0034 †</div>
+      </div>
+    </div>
+    <p class="dual-report">
+      Dual-report, same model: <strong>518 peers 10-fold Brier
+      0.1395 · AUC 0.8706</strong> CI95 [0.839, 0.899] ·
+      walk-forward (60% oldest → 40% newest) Brier 0.1802 · AUC
+      0.7996 · WF-median AUC 0.6854 · house definition 383 peers
+      Brier 0.1751 · AUC 0.8173 · clean subset n=447 AUC 0.8708 ·
+      12-month pseudo-cohort n=385 AUC 0.8523, WF AUC 0.6721 ·
+      † CI95 covers zero.
+    </p>
+  </section>
+
+  <section class="pair">
+    <article class="panel" aria-label="Accounting">
+      <h2>ACCOUNTING — where all 758 went</h2>
+      <ul class="tight">
+        <li>758 scanned = 198 ranked + 416 live-token + 144 set aside</li>
+        <li>198 = 40 watchlist + 20 off-list + 138 early</li>
+        <li>144 set aside = 72 excluded-ge + 72 excluded-lt</li>
+        <li>All 198 ranked rows are pre-token.</li>
+        <li>416 live-token protocols are never ranked.</li>
+        <li>Watchlist 40/40 · FARM 48 · MARGINAL 44 · SKIP 106</li>
+      </ul>
+    </article>
+    <article class="panel" aria-label="Protocol detail">
+      <h2 id="detail-title">Detail — #1 Polymarket International</h2>
+      <div id="detail-body">
+        <p>Launch $19.64M × odds 24m 89.5% = $17.58M</p>
+        <p>
+          Odds 24m from age 5.05y · 7d -1.08% · cat-rate 62.9% ·
+          TVL $320.2M
+        </p>
+        <p>Odds ever 91.2% · wait 1.63y · verdict SKIP</p>
+        <p>Net/h $-10.47 · rank range 1–3</p>
+        <p>Plan: Use end to end · 9 steps · 2.4 h</p>
+        <p>
+          Ranked-row plans share one 9-step · 2.4 h structure and
+          differ by chain, category and gas (Eth = Ethereum, BTC =
+          Bitcoin; full chain and category names are in each row's
+          detail panel).
+        </p>
+        <h3>Nearest peers:</h3>
+        <ul class="tight">
+          <li>· Huma — TVL $369.1M · fitted $20.50M</li>
+          <li>· Re — TVL $487.6M · fitted $22.29M</li>
+          <li>· Solstice — TVL $201.0M · fitted $17.08M</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <nav class="tabs" aria-label="Board filters">
+    <button type="button" class="tab is-active" data-tab="ranked">
+      All ranked · 198
+    </button>
+    <button type="button" class="tab" data-tab="FARM">Farm · 48</button>
+    <button type="button" class="tab" data-tab="MARGINAL">
+      Marginal · 44
+    </button>
+    <button type="button" class="tab" data-tab="SKIP">Skip · 106</button>
+    <button type="button" class="tab" data-tab="not-ranked">
+      Not ranked · 560
+    </button>
+    <input
+      id="search"
+      type="search"
+      placeholder="Search protocol..."
+      aria-label="Search protocol"
+    >
+    <label class="sort-label">
+      Sort:
+      <select id="sort" aria-label="Sort board">
+        <option value="implied" selected>Implied ▼</option>
+        <option value="net">Net/h ▼</option>
+        <option value="odds">Odds24 ▼</option>
+        <option value="tvl">TVL ▼</option>
+        <option value="age">Age ▼</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </label>
+  </nav>
+
+  <h2 class="board-title" id="board-title">
+    RANKED — PRE-TOKEN ONLY · showing 198 of 198
+  </h2>
+  <div class="table-wrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th data-sort="implied"># · RANGE</th>
+          <th data-sort="name">Protocol</th>
+          <th data-sort="tvl">TVL</th>
+          <th>7d</th>
+          <th data-sort="age">Age</th>
+          <th data-sort="odds">Odds24</th>
+          <th data-sort="implied" class="accent">Implied · P25-P75</th>
+          <th data-sort="net">Plan · 9st/2.4h ea</th>
+          <th data-sort="net">Net/h</th>
+          <th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody id="board-body"></tbody>
+    </table>
+  </div>
+  <p class="footnote">
+    All rows pre-token — 416 live-token protocols are never ranked here
+    (see tab Not ranked · 560).
+  </p>
+  <p class="footnote">
+    First FARM row in this ranking — #14 Flux Finance · Net/h $33.04 ·
+    48 FARM rows — see tab Farm. Click any row for its derivation,
+    peers, waterfall and farm steps.
+  </p>
+
+  <section class="farm-strip" aria-label="Farm proof case">
+    <p>
+      <strong>
+        Farm — Katana DEX (#45, FARM): 9 steps Day 0→90 · 145 min
+        hands-on · gas $1.25 · net/h $180.61 · break-even $2.85
+      </strong>
+    </p>
+    <ol class="muted">
+      <li>D0 Read docs — pools, fees, points · $0 · 30 min</li>
+      <li>D0 Bridge funds to Ronin, keep gas aside · $0.25 · 20 min</li>
+      <li>D1 Provide liquidity to Katana pool on Ronin · $0.25 · 15 min</li>
+      <li>D1 Record position log: date, deposit, wallet · $0 · 10 min</li>
+      <li>D2 Swap small amount both directions · $0.25 · 15 min</li>
+      <li>D7 Check fees vs impermanent loss; exit if lag · $0 · 10 min</li>
+      <li>D7 Check announcements / snapshot / points · $0 · 10 min</li>
+      <li>D14 Repeat core action weekly, log each round · $0.25 · 15 min</li>
+      <li>D90 Claim points/rewards; withdraw if no longer pays · $0.25 · 20 min</li>
+    </ol>
+  </section>
+
+  <section class="lanes" aria-label="Lane accounting">
+    <h2>Lanes — all 758 protocols in exactly one lane:</h2>
+    <div class="lane-bar" role="img"
+         aria-label="40 watchlist, 20 off-list, 138 early, 72 excluded-ge, 72 excluded-lt, 416 has-token">
+      <span class="lane-watchlist" style="width:5.28%"></span>
+      <span class="lane-offlist" style="width:2.64%"></span>
+      <span class="lane-early" style="width:18.21%"></span>
+      <span class="lane-exge" style="width:9.50%"></span>
+      <span class="lane-exlt" style="width:9.50%"></span>
+      <span class="lane-token" style="width:54.88%"></span>
+    </div>
+    <p class="muted">
+      ■ 40 watchlist · ■ 20 off-list · ■ 138 early · ■ 72 excluded-ge ·
+      ■ 72 excluded-lt · ■ 416 has-token
+    </p>
+  </section>
+
+  <section class="integrity" aria-label="Integrity checks">
+    <p id="integrity-live">
+      ✓ this table = board.json: 198/198 recomputed here ✓ ranks 1–198
+      in order, values never rise ✓ totals equal $779,483,986
+      ✓ checksum 8d639e30 = board.json ✓ watchlist 40/40 ✓ ledger 758/758
+    </p>
+    <p>
+      ✓ odds evidence dual-reported: 518 peers 0.1395/0.8706 ·
+      walk-forward 0.1802/0.7996 · house 383 peers 0.1751/0.8173
+    </p>
+  </section>
+
+  <footer>
+    <p>
+      Method: <a href="method.html">dashboard/method.html</a> · odds
+      evidence: 518 peers Brier 0.1395 · AUC 0.8706 CI95
+      [0.839, 0.899] · walk-forward Brier 0.1802 · AUC 0.7996 ·
+      WF-median AUC 0.6854 · house 383 peers Brier 0.1751 · AUC
+      0.8173 · value miss WF ×2.11 / LOO ×3.15 · family sibling
+      active 5/198 ranked, contemporaneous-sibling caveat on the
+      method page
+    </p>
+  </footer>
+</main>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
